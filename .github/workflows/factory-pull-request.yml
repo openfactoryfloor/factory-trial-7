@@ -1,4 +1,4 @@
-# Open Factory Floor's pull request workflow, from its starter at v0.120.2. Keep its `name:` as it is; the gate, the
+# Open Factory Floor's pull request workflow, from its starter at v0.120.3. Keep its `name:` as it is; the gate, the
 # reviewer and the leftovers start when a workflow of that name finishes.
 #
 # It does nothing. It exists so that a pull request being opened, changed or closed is something the factory's
