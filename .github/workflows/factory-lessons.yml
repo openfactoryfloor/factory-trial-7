@@ -1,4 +1,4 @@
-# Open Factory Floor's daily lessons check, at its release v0.120.0 (03f597330c9946bded0e0dee8c4065a2513f44d8). Once a day, as soon as two or more
+# Open Factory Floor's daily lessons check, at its release v0.120.1 (a2b6b33cce9e43a3014e29c9aaae73a1f474f723). Once a day, as soon as two or more
 # send-backs are in no earlier request for lessons, they become one request for a lesson, an issue in the hopper
 # factory.yml marks `lessons: true`. It never checks out or runs anything from the repository, and asks no model.
 
@@ -19,9 +19,9 @@ jobs:
       contents: read
       pull-requests: read
       issues: write
-    uses: openfactoryfloor/factory/.github/workflows/hopper-lessons.yml@03f597330c9946bded0e0dee8c4065a2513f44d8
+    uses: openfactoryfloor/factory/.github/workflows/hopper-lessons.yml@a2b6b33cce9e43a3014e29c9aaae73a1f474f723
     with:
-      factory_ref: 03f597330c9946bded0e0dee8c4065a2513f44d8
+      factory_ref: a2b6b33cce9e43a3014e29c9aaae73a1f474f723
     # The automatic reviewer's key, the same one the review gate is given, so its send-backs are read too. Without the
     # secret, only a person's send-backs are read (and, where the automatic reviewer is named, each run says so).
     secrets:

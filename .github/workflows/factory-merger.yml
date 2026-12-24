@@ -1,4 +1,4 @@
-# Open Factory Floor's merger, at its release v0.120.0 (03f597330c9946bded0e0dee8c4065a2513f44d8). Once a change's review and its tests have passed, it
+# Open Factory Floor's merger, at its release v0.120.1 (a2b6b33cce9e43a3014e29c9aaae73a1f474f723). Once a change's review and its tests have passed, it
 # asks GitHub to merge it by itself, as `merge_by_itself` in factory.yml says, with a short-lived token for this
 # repository alone from Open Factory Floor's token address. It never merges a change before its review.
 # How it works: https://github.com/openfactoryfloor/factory/blob/main/docs/MERGING.md
@@ -28,7 +28,7 @@ jobs:
       checks: read
       statuses: read
       id-token: write            # GitHub's identity token, for the token address alone
-    uses: openfactoryfloor/factory/.github/workflows/merger-with-pass.yml@03f597330c9946bded0e0dee8c4065a2513f44d8
+    uses: openfactoryfloor/factory/.github/workflows/merger-with-pass.yml@a2b6b33cce9e43a3014e29c9aaae73a1f474f723
     with:
       token_address: https://account.openfactoryfloor.com/merger-pass     # this service's token address for the merger
       pr: ${{ inputs.pr }}

@@ -1,4 +1,4 @@
-# Open Factory Floor's gate, at its release v0.120.0 (03f597330c9946bded0e0dee8c4065a2513f44d8).
+# Open Factory Floor's gate, at its release v0.120.1 (a2b6b33cce9e43a3014e29c9aaae73a1f474f723).
 #
 # It works with factory-pull-request.yml beside it: when a pull request is opened or
 # changed, that workflow runs, and this one starts when it has finished. That way no Actions policy is needed on a
@@ -38,9 +38,9 @@ permissions:
 
 jobs:
   gate:
-    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@03f597330c9946bded0e0dee8c4065a2513f44d8
+    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@a2b6b33cce9e43a3014e29c9aaae73a1f474f723
     with:
-      factory_ref: 03f597330c9946bded0e0dee8c4065a2513f44d8
+      factory_ref: a2b6b33cce9e43a3014e29c9aaae73a1f474f723
       # To try the gate beside a review rule you already enforce, give its status another name:
       # context: independent-review-trial
     secrets:

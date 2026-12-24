@@ -1,4 +1,4 @@
-# The factory's rules for this repository, from Open Factory Floor's starter at v0.120.0.
+# The factory's rules for this repository, from Open Factory Floor's starter at v0.120.1.
 # What each key means: https://github.com/openfactoryfloor/factory/blob/main/spec/factory-file.md
 
 spec: factory/0.1
