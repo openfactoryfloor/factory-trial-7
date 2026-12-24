@@ -1,2 +1,3 @@
 Added by Open Factory Floor's "Check my reviewer" at 2026-12-24T12:25:32Z, so that the automatic reviewer reviews one small change.
 It does nothing; it may be kept or deleted.
+Checked again after the merger learned to merge a ready change.
