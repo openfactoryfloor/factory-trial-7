@@ -1,4 +1,4 @@
-# Open Factory Floor's automatic reviewer, at its release v0.120.3 (59d20bc9972695b566771f036476e072ba471f22). It starts when factory-pull-request.yml
+# Open Factory Floor's automatic reviewer, at its release v0.120.4 (10dd8936fa87b1636f126f34ae192bd2eab40d3c). It starts when factory-pull-request.yml
 # has finished, reads the change against docs/REVIEW_STANDARD.md, and records the result, signed with the
 # repository secret FACTORY_REVIEWER_KEY. It reaches its model with your own AI credential, the repository secret
 # CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY; until one is there it reviews nothing and says so on each pull request.
@@ -30,9 +30,9 @@ jobs:
       pull-requests: write
       statuses: write
       checks: read
-    uses: openfactoryfloor/factory/.github/workflows/reviewer.yml@59d20bc9972695b566771f036476e072ba471f22
+    uses: openfactoryfloor/factory/.github/workflows/reviewer.yml@10dd8936fa87b1636f126f34ae192bd2eab40d3c
     with:
-      factory_ref: 59d20bc9972695b566771f036476e072ba471f22
+      factory_ref: 10dd8936fa87b1636f126f34ae192bd2eab40d3c
       pr: ${{ inputs.pr }}
       force: ${{ inputs.force || false }}
     secrets:
