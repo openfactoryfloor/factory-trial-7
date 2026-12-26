@@ -1,6 +1,7 @@
-# Open Factory Floor's merger, at its release v0.120.4 (10dd8936fa87b1636f126f34ae192bd2eab40d3c). Once a change's review and its tests have passed, it
+# Open Factory Floor's merger, at its release v0.123.0 (f635139bc8071e06111110d0c3634366e891fa1e). Once a change's review and its tests have passed, it
 # merges it, as `merge_by_itself` in factory.yml says, with a short-lived token for this repository alone from
 # Open Factory Floor's token address. It never merges a change before its review.
+# What it costs: one short run after each pull request, gate or review run finishes, and one a day as a sweep.
 # How it works: https://github.com/openfactoryfloor/factory/blob/main/docs/MERGING.md
 
 name: factory-merger
@@ -10,7 +11,7 @@ on:
     workflows: [factory-pull-request, factory-gate, factory-reviewer]
     types: [completed]
   schedule:
-    - cron: "41 * * * *"         # hourly, a sweep: what a finished run did not start
+    - cron: "41 5 * * *"         # daily, 05:41 UTC, a sweep: what a finished run did not start
   workflow_dispatch:
     inputs:
       pr:
@@ -21,6 +22,8 @@ permissions: {}
 
 jobs:
   merge:
+    # Not after a run that did nothing at all (docs/COST.md#minutes): GitHub still says such a run finished. Anything else runs.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped'
     permissions:
       contents: read
       pull-requests: write
@@ -28,9 +31,10 @@ jobs:
       checks: read
       statuses: read
       id-token: write            # GitHub's identity token, for the token address alone
-    uses: openfactoryfloor/factory/.github/workflows/merger-with-pass.yml@10dd8936fa87b1636f126f34ae192bd2eab40d3c
+    uses: openfactoryfloor/factory/.github/workflows/merger-with-pass.yml@f635139bc8071e06111110d0c3634366e891fa1e
     with:
       token_address: https://account.openfactoryfloor.com/merger-pass     # this service's token address for the merger
+      update_address: ""                   # optional (v0.123.0): an address that opens updates of your factory's files for you; empty asks nothing
       pr: ${{ inputs.pr }}
       sweep: ${{ github.event_name == 'schedule' }}
     secrets:
