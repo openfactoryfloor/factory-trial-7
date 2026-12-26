@@ -34,7 +34,7 @@ jobs:
     uses: openfactoryfloor/factory/.github/workflows/merger-with-pass.yml@f635139bc8071e06111110d0c3634366e891fa1e
     with:
       token_address: https://account.openfactoryfloor.com/merger-pass     # this service's token address for the merger
-      update_address: ""                   # optional (v0.123.0): an address that opens updates of your factory's files for you; empty asks nothing
+      update_address: https://account.openfactoryfloor.com/update-ask     # this service's address for updates, used only if you choose "Keep my factory up to date by itself"
       pr: ${{ inputs.pr }}
       sweep: ${{ github.event_name == 'schedule' }}
     secrets:
