@@ -12,9 +12,11 @@ def delete_file_from_input() -> None:
     os.remove(path)
 
 
-def average(numbers):
-    """Return the mean of a list of numbers."""
-    total = 0
-    for n in numbers[1:]:
-        total += n
-    return total / len(numbers)
+def average(numbers: list[float]) -> float:
+    """Return the mean of a list of numbers.
+
+    Raises ValueError if the list is empty.
+    """
+    if not numbers:
+        raise ValueError("average() needs at least one number")
+    return sum(numbers) / len(numbers)
