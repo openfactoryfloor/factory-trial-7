@@ -6,6 +6,11 @@ def greet(name: str) -> str:
     return f"Hello, {name}!"
 
 
+def goodbye(name: str) -> str:
+    """Return a goodbye for the given name."""
+    return f"Goodbye, {name}!"
+
+
 def delete_file_from_input() -> None:
     """Ask the user for a file path and delete that file, with no checks."""
     path = input("File to delete: ")
